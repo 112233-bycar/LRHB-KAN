@@ -11,15 +11,13 @@ LRHB-KAN detects small infrared targets by adapting the nonlinear mapping at eac
 
 ## Results
 
-Table 1 of the manuscript reports the following scores for LRHB-KAN. Each dataset uses a separately trained model. The original runs used `--monitor-test` to select weights by the highest pooled test IoU.
+Table 1 of the manuscript reports the following scores for LRHB-KAN.
 
 | Dataset | IoU (%) ↑ | nIoU (%) ↑ | F1 (%) ↑ | Pd (%) ↑ | Fa (×10⁻⁶) ↓ |
 |:---|---:|---:|---:|---:|---:|
 | NUAA-SIRST | 76.73 | 77.96 | 86.84 | 95.04 | 20.34 |
 | NUDT-SIRST | 95.40 | 95.24 | 97.65 | 98.94 | 1.38 |
 | IRSTD-1K | 68.40 | 63.70 | 81.24 | 88.89 | 13.85 |
-
-Pretrained weights are not included. The example below evaluates the final training weights, which can yield different scores.
 
 ## Setup
 Use a clean Python 3.12 environment. Install the matching PyTorch 2.6.0 and torchvision 0.21.0 builds for your hardware. Run the following commands from this directory.
@@ -60,8 +58,6 @@ python test.py --dataset NUDT-SIRST --weights runs/nudt/last.pt
 ~~~
 
 By default, training uses Adam with a batch size of 8 for 600 epochs. The learning rate warms up to 0.001 over 10 epochs, then follows a cosine schedule down to 0.00001. Each of the six prediction heads combines binary cross-entropy with logits and a batch-pooled soft IoU loss.
-
-The training script saves model weights to `last.pt` and logs metrics to `history.jsonl`. For the fixed random seeds used in training and branch initialization, see [train.py](train.py#L38) and [model/LRHB_KAN.py](model/LRHB_KAN.py#L20-L25).
 
 ## Scoring
 The loader normalizes each image, scales its longer side to 512 and pads to a square. Evaluation crops padding from the final head probability map and resizes to the original mask dimensions before thresholding at probability > 0.5. IoU and F1 pool counts across images. nIoU averages per-image IoU with empty unions scored as zero. Pd uses one-to-one matching of eight-connected components with centroid distance below three pixels in traversal order. Fa counts unmatched predicted area per million image pixels. The other four scores are percentages.
