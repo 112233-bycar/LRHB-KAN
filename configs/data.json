@@ -1,0 +1,19 @@
+{
+  "data_root": "./datasets",
+  "split_root": "./datasets",
+  "mask_threshold": 127,
+  "datasets": {
+    "NUAA-SIRST": {
+      "directory": "NUAA-SIRST",
+      "mask_suffix": ""
+    },
+    "NUDT-SIRST": {
+      "directory": "NUDT-SIRST",
+      "mask_suffix": ""
+    },
+    "IRSTD-1K": {
+      "directory": "IRSTD-1K",
+      "mask_suffix": ""
+    }
+  }
+}
