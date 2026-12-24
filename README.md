@@ -41,7 +41,9 @@ python train.py --dataset NUDT-SIRST --output runs/nudt
 python test.py --dataset NUDT-SIRST --weights runs/nudt/last.pt
 ~~~
 
-Defaults are seed 42, second-branch scale seed 420002, batch size 8, Adam with learning rate 0.001, 10 warmup epochs and cosine decay to 0.00001 over the remainder of 600 epochs. Each of six heads contributes BCE with logits and a batch-pooled soft IoU loss. The training script writes model weights to last.pt and metrics to history.jsonl.
+By default, training uses Adam with a batch size of 8 for 600 epochs. The learning rate warms up to 0.001 over 10 epochs, then follows a cosine schedule down to 0.00001. Each of the six prediction heads combines binary cross-entropy with logits and a batch-pooled soft IoU loss.
+
+The training script saves model weights to `last.pt` and logs metrics to `history.jsonl`. For the fixed random seeds used in training and branch initialization, see [train.py](train.py#L38) and [model/LRHB_KAN.py](model/LRHB_KAN.py#L20-L25).
 
 ### Checkpoint selection
 
