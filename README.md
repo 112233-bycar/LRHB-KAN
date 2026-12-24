@@ -34,7 +34,7 @@ datasets/
 The NUAA-SIRST test list excludes Misc_111 because the image and annotation dimensions differ. If masks have a suffix such as _pixels0, set mask_suffix for that dataset in configs/data.json. The directory setting can point to an alternative image folder name. The split files remain under the canonical dataset names.
 
 ## Training and evaluation
-Use a new output directory for each run. Replace NUDT-SIRST with either other dataset name to train independently.
+Use a new output directory for each run. For the other benchmarks, replace `NUDT-SIRST` with `NUAA-SIRST` or `IRSTD-1K` and adjust the output path.
 
 ~~~bash
 python train.py --dataset NUDT-SIRST --output runs/nudt
@@ -43,14 +43,14 @@ python test.py --dataset NUDT-SIRST --weights runs/nudt/last.pt
 
 Defaults are seed 42, second-branch scale seed 420002, batch size 8, Adam with learning rate 0.001, 10 warmup epochs and cosine decay to 0.00001 over the remainder of 600 epochs. Each of six heads contributes BCE with logits and a batch-pooled soft IoU loss. The training script writes model weights to last.pt and metrics to history.jsonl.
 
-For the historical monitoring protocol, use a separate run.
+### Checkpoint selection
+
+The example above evaluates the final checkpoint (`last.pt`). To reproduce the original runs, `--monitor-test` selects `test_best.pt` by the highest pooled test IoU, evaluated every two epochs starting at epoch 100. Scores selected this way are not independent test estimates.
 
 ~~~bash
 python train.py --dataset NUDT-SIRST --output runs/nudt_monitor --monitor-test
 python test.py --dataset NUDT-SIRST --weights runs/nudt_monitor/test_best.pt
 ~~~
-
-Monitoring evaluates every two epochs from epoch 100 and saves the highest pooled test IoU. This uses the test split for selection, so the selected score is not an independent held-out estimate. The default command evaluates only the final weights when test.py is run. This export reconstructs initialization from seeds. Hardware, software versions and random states can affect the resulting scores.
 
 ## Scoring
 The loader normalizes each image, scales its longer side to 512 and pads to a square. Evaluation crops padding from the final head probability map and resizes to the original mask dimensions before thresholding at probability > 0.5. IoU and F1 pool counts across images. nIoU averages per-image IoU with empty unions scored as zero. Pd uses one-to-one matching of eight-connected components with centroid distance below three pixels in traversal order. Fa counts unmatched predicted area per million image pixels. The other four scores are percentages.
