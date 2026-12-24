@@ -1,21 +1,13 @@
 # LRHB-KAN
 **Locally Routed Heterogeneous Dual-Basis Kolmogorov–Arnold Network for Infrared Small Target Detection**
 
-[Architecture](#architecture) · [Results](#results) · [Setup](#setup) · [Data](#data) · [Training and evaluation](#training-and-evaluation) · [Scoring](#scoring)
+[Graphical abstract](#graphical-abstract) · [Results](#results) · [Setup](#setup) · [Data](#data) · [Training and evaluation](#training-and-evaluation) · [Scoring](#scoring)
 
 LRHB-KAN detects small infrared targets by adapting the nonlinear mapping at each location to its neighborhood. A local gate combines sine-window and cubic B-spline residuals after both branches evaluate the same feature vector.
 
-## Architecture
+## Graphical abstract
 
-![Encoder, two-scale LRHB bridge and decoder](Fig/architecture.svg)
-
-For a 512 × 512 input, the bridge processes 16 × 16 and 32 × 32 feature grids. Each block applies three dual-basis mappings with depthwise spatial refinement. Dashed lines connect encoder and decoder features at the same resolution.
-
-### Locally routed mapping
-
-![Four local statistics control complementary weights on the two residual outputs](Fig/routing.svg)
-
-Magnitude, variance, gradient and center deviation within a 3 × 3 neighborhood determine one gate per position. The gate is shared across output channels. The shared base projection bypasses the gate.
+![LRHB-KAN maps an infrared image to a target mask through a two-scale bridge with locally routed sine-window and cubic B-spline residuals.](Fig/graphical-abstract.svg)
 
 ## Results
 
@@ -84,12 +76,6 @@ The loader normalizes each image, scales its longer side to 512 and pads to a sq
 | [Sine windows](model/Sin_KAN.py) and [basis functions](model/basis_experts.py) | Nonlinear expansions |
 | [Mapping installation](model/ablation_factory.py) | Integration of the six mappings |
 | [Metrics](util/metrics.py) | Pixel and target scoring |
-
-## Acknowledgments
-
-The backbone, sine-window implementation and parts of the training and data utilities are adapted from the code of [Yuan et al. (2026)](https://www.sciencedirect.com/science/article/pii/S0924271626000705).
-
-Original authors retain rights to their respective contributions. This package does not grant additional rights to third-party code or data.
 
 ## Contact
 
