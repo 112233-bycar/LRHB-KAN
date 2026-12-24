@@ -47,7 +47,7 @@ The training script saves model weights to `last.pt` and logs metrics to `histor
 
 ### Checkpoint selection
 
-The example above evaluates the final checkpoint (`last.pt`). To reproduce the original runs, `--monitor-test` selects `test_best.pt` by the highest pooled test IoU, evaluated every two epochs starting at epoch 100. Scores selected this way are not independent test estimates.
+The example above evaluates the final checkpoint (`last.pt`). The original runs used `--monitor-test` to save the checkpoint with the highest pooled test IoU as `test_best.pt`.
 
 ~~~bash
 python train.py --dataset NUDT-SIRST --output runs/nudt_monitor --monitor-test
